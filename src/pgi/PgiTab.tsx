@@ -252,7 +252,7 @@ export default function PgiTab({ applicationId }: { applicationId: string }) {
             Referral fee: <strong>{money(r.referral_fee.amount, r.referral_fee.currency)}</strong>{r.referral_fee.status ? ` (${r.referral_fee.status})` : ""}
           </p>
         ) : (
-          <p style={muted}>Referral fee: a flat fee for this referral once it qualifies, whether or not a policy is bound. The amount is in your Keystone agreement.</p>
+          <p style={muted}>Referral fee: a flat fee for this referral once it qualifies, whether or not a policy is bound. PGicover pays it directly under its referral program.</p>
         )}
         {notice && <p role="status" style={{ ...muted, color: "var(--ui-text)" }}>{notice}</p>}
       </section>
