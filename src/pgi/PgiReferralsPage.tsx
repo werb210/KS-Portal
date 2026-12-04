@@ -26,7 +26,7 @@ export default function PgiReferralsPage() {
     <div style={{ padding: 24, color: "var(--ui-text)", maxWidth: 1100 }} data-testid="pgi-referrals-page">
       <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>PGI referrals</h1>
       <p style={{ fontSize: 14, color: "var(--ui-text-muted)", margin: "0 0 16px" }}>
-        Personal Guarantee Insurance is placed by our insurance partner, {PGI_PARTNER_NAME}. Where permitted, you earn a flat referral fee for each qualified referral, whether or not a policy is bound, paid through Keystone under your agreement. Not available in Quebec.
+        Personal Guarantee Insurance is placed by our insurance partner, {PGI_PARTNER_NAME}. Where permitted, you earn a flat referral fee for each qualified referral, whether or not a policy is bound, paid directly by PGicover under its referral program. Not available in Quebec.
         {earned.length > 0 && <> Referral fees recorded so far: <strong data-testid="pgi-fee-total">{money(total, earned[0]?.referral_fee_currency ?? "CAD")}</strong>.</>}
       </p>
       {error && <p role="alert">{error}</p>}
