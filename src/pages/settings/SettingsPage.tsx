@@ -15,6 +15,7 @@ import SettingsSectionLayout from "./components/SettingsSectionLayout";
 import ProfileSettings from "./tabs/ProfileSettings";
 import ContentSettings, { isContentSection } from "./tabs/ContentSettings"; // BF_PORTAL_v864_CONTENT_TAB
 import RuntimeSettings from "./tabs/RuntimeSettings";
+import IntegrationErrorsSettings from "./tabs/IntegrationErrorsSettings"; // KS_PORTAL_INTEGRATION_ERRORS_v1
 import UsersAndRoles from "@/roles/UsersAndRoles"; // KS_PORTAL_CUSTOM_ROLES - people and roles
 import { can, usePermissions } from "@/roles/permissionStore"; // KS_PORTAL_CUSTOM_ROLES
 import PhoneLines from "./tabs/PhoneLines"; // BF_PORTAL_PHONE_LINES_v689
@@ -124,6 +125,7 @@ const SettingsPage = () => {
       { id: "survey", label: "Client survey", visible: isAdmin && !isBI, content: <SurveySettings /> },
       { id: "meeting-notes", label: "Meeting notes", visible: !isBI, content: <MeetingNotesSettings /> }, // KS_HUBSPOT_GAPS_1_MEETING_NOTES - Zoom / Google Meet
       { id: "runtime", label: "Runtime Verification", visible: !isBI, content: <RuntimeSettings /> },
+      { id: "integration-errors", label: "Integration errors", visible: !isBI, content: <IntegrationErrorsSettings /> }, // KS_PORTAL_INTEGRATION_ERRORS_v1
       // BF_PORTAL_v864_CONTENT_TAB - Templates, Snippets, Collateral, the Library and the automations are sections of one
       // Content tab (tabs/ContentSettings.tsx); plan limits still apply to each section.
       { id: "plan", label: "Plan", visible: canBilling, content: <PlanSettings /> }, // KS_PORTAL_v3_PLANS // KS_PORTAL_CUSTOM_ROLES
@@ -257,7 +259,7 @@ export const SETTINGS_GROUPS: Array<{ id: string; label: string; heading: string
   { id: "screens-group", label: "Screens", heading: "BROKERAGE SET-UP", sectionIds: ["screens"] }, // KS_PORTAL_SETTINGS_SCREENS_v1 - the Apple TV app sends people to Settings > Screens
   { id: "deal-tools-group", label: "Deal tools", heading: "BROKERAGE SET-UP", sectionIds: ["deal-tools"] },
   { id: "labs-group", label: "Labs", heading: "BROKERAGE SET-UP", sectionIds: ["labs"] },
-  { id: "system", label: "System check", heading: "BROKERAGE SET-UP", sectionIds: ["runtime"] },
+  { id: "system", label: "System check", heading: "BROKERAGE SET-UP", sectionIds: ["integration-errors", "runtime"] },
 ];
 
 const GROUPED_CSS = `
